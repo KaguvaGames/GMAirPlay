@@ -1,0 +1,107 @@
+[gml_api]
+module GMAirPlay;
+
+// GMAirPlay: AirPlay for GameMaker, so a game on an iPhone, an iPad or a Mac can use the TV as a second screen.
+//   iOS, macOS: a window on the second screen with a picture of its own, Apple's route picker, media playback (Objective-C++)
+//   HTML5:      Safari's AirPlay for media only (GMAirPlay.js)      Windows, Linux, Android: only the simulated TV, in GML
+//
+// This file only declares the enums and six raw functions. The public API (airplay_*) is the GML script GMAirPlay_Tools,
+// documented in docs/GMAirPlay.md. It owns the requests (every callback answers exactly once), the events, the state and the
+// simulated TV, so all platforms behave the same; a platform only carries out commands.
+// GMChromecast has the same enums with the same values, so that one game can use both.
+
+// 0 = accepted. In callbacks: result.code
+[global, bind = typed_gml]
+enum AirplayError : int32
+{
+    Ok = 0,
+    NotInitialized = -1,    // call airplay_init first
+    NotSupported = -2,      // not on this platform (airplay_last_error says why)
+    InvalidArgument = -3,
+    AlreadyInitialized = -4,
+    NotConnected = -5,      // needs a TV
+    Busy = -6,              // never here: GMChromecast
+    Cancelled = -7,         // airplay_shutdown came first
+    DeviceNotFound = -8,    // no second screen
+    TooLarge = -9,          // never here: GMChromecast
+    Timeout = -10,          // no answer for 30 seconds
+    NetworkError = -11,     // the connection to the TV failed or was lost
+    MediaError = -12,       // the TV could not load or play it
+    NoMedia = -13,          // nothing is loaded
+    PlatformMissing = -14,  // HTML5: this browser has no AirPlay
+    ReceiverError = -15,    // never here: GMChromecast
+    SdkError = -100         // result.sdk_code and result.error say what
+}
+
+[global, bind = typed_gml]
+enum AirplayState : int32
+{
+    NotReady = 0,           // not initialized
+    NoDevices = 1,          // ready, no second screen; with airplay_discovery_start also: nothing in the network
+    Available = 2,
+    Connecting = 3,         // never here: Apple does not tell
+    Connected = 4,          // the game has a window on a second screen, or a TV plays its video
+    Suspended = 5           // never here: GMChromecast
+}
+
+// event.type
+[global, bind = typed_gml]
+enum AirplayEvent : int32
+{
+    StateChanged = 0,       // state, previous
+    DevicesChanged = 1,     // devices (second screens)
+    SessionStarted = 2,     // device
+    SessionResumed = 3,     // never here, like the next one
+    SessionSuspended = 4,
+    SessionEnded = 5,       // device, code, error
+    SessionFailed = 6,      // never here, like the next one
+    MessageReceived = 7,
+    MediaStatus = 8,        // status (airplay_media_get_status)
+    VolumeChanged = 9,      // volume, muted
+    ScreenConnected = 10,   // screen (airplay_screen_get): the game's window is on the second screen
+    ScreenDisconnected = 11
+    // 12 SimulatedPage exists only in ChromecastEvent
+}
+
+// status.state
+[global, bind = typed_gml]
+enum AirplayMedia : int32
+{
+    None = 0,               // nothing loaded
+    Loading = 1,
+    Playing = 2,
+    Paused = 3,
+    Buffering = 4,
+    Ended = 5,
+    Failed = 6
+}
+
+// What airplay_has() answers about
+[global, bind = typed_gml]
+enum AirplayFeature : int32
+{
+    Picker = 1,             // Apple's list of TVs, for media
+    DeviceList = 2,         // airplay_devices_get: the second screens (not in a browser)
+    Messages = 4,           // never here: GMChromecast
+    Screen = 8,             // a picture of its own on the TV (not in a browser)
+    Media = 16,
+    Volume = 32,            // of the media; not the TV's own
+    Resume = 64             // never here: GMChromecast
+}
+
+[global, bind = typed_gml]
+function __airplay_get_platform() : string;
+// Whether this device has AirPlay
+[global, bind = typed_gml]
+function __airplay_is_supported() : bool;
+// options: JSON { auto_open }. on_event(json) gets everything that happens
+[global, bind = typed_gml]
+function __airplay_start(options : string, on_event : func) : int32;
+// request: answered by a "response" event with the same number. name and data (JSON): see docs/PLATFORMS.md
+[global, bind = typed_gml]
+function __airplay_command(request : real, name : string, data : string) : int32;
+[global, bind = typed_gml]
+function __airplay_stop() : int32;
+// The surface that is the render target now, as the second screen's next picture. fit: 0 whole, 1 fill, 2 stretch
+[global, bind = typed_gml]
+function __airplay_submit(width : int32, height : int32, fit : int32) : int32;

@@ -1,0 +1,5 @@
+output/
+source/GMAirPlay_gml/extensions/GMAirPlay/source/out/
+source/GMAirPlay_gml/extensions/GMAirPlay/source/third_party/cast_ios/
+*.resource_order
+.vs/

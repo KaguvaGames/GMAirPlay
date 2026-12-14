@@ -1,0 +1,480 @@
+{
+  "$GMExtension": "",
+  "%Name": "GMAirPlay",
+  "androidactivityinject": null,
+  "androidclassname": "GMAirPlay",
+  "androidcodeinjection": "",
+  "androidinject": null,
+  "androidmanifestinject": null,
+  "androidPermissions": [],
+  "androidProps": true,
+  "androidsourcedir": "",
+  "author": "",
+  "classname": "GMAirPlay",
+  "copyToTargets": -1,
+  "description": "AirPlay: a TV as the game's second screen (iOS, macOS; media in Safari)",
+  "exportToGame": true,
+  "extensionVersion": "1.0.0",
+  "files": [
+    {
+      "$GMExtensionFile": "v1",
+      "%Name": "",
+      "constants": [],
+      "copyToTargets": 6,
+      "filename": "GMAirPlay.ext",
+      "final": "__airplay_stop",
+      "functions": [
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_get_platform",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {String}",
+          "externalName": "__EXT_NATIVE____airplay_get_platform",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "__airplay_get_platform",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 1
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_is_supported",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_is_supported",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "__airplay_is_supported",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "____airplay_start",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_start",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "____airplay_start",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_command",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            1
+          ],
+          "documentation": "@param {Real} request\n@param {String} name\n@param {String} data\n@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_command",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "__airplay_command",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_stop",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_stop",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "__airplay_stop",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_submit",
+          "argCount": 3,
+          "args": [
+            2,
+            2,
+            2
+          ],
+          "documentation": "@param {Real} width\n@param {Real} height\n@param {Real} fit\n@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_submit",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "__airplay_submit",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__GMAirPlay_invocation_handler",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _buffer_ptr\n@param {Real} _buffer_size",
+          "externalName": "__EXT_NATIVE__GMAirPlay_invocation_handler",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__GMAirPlay_invocation_handler",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        }
+      ],
+      "init": "",
+      "kind": 4,
+      "name": "",
+      "origname": "",
+      "ProxyFiles": [
+        {
+          "$GMProxyFile": "",
+          "%Name": "GMAirPlay.dll",
+          "name": "GMAirPlay.dll",
+          "resourceType": "GMProxyFile",
+          "resourceVersion": "2.0",
+          "TargetMask": 6
+        },
+        {
+          "$GMProxyFile": "",
+          "%Name": "libGMAirPlay.dylib",
+          "name": "libGMAirPlay.dylib",
+          "resourceType": "GMProxyFile",
+          "resourceVersion": "2.0",
+          "TargetMask": 1
+        },
+        {
+          "$GMProxyFile": "",
+          "%Name": "libGMAirPlay.so",
+          "name": "libGMAirPlay.so",
+          "resourceType": "GMProxyFile",
+          "resourceVersion": "2.0",
+          "TargetMask": 7
+        }
+      ],
+      "resourceType": "GMExtensionFile",
+      "resourceVersion": "2.0",
+      "uncompress": false,
+      "usesRunnerInterface": false
+    },
+    {
+      "$GMExtensionFile": "v1",
+      "%Name": "",
+      "constants": [],
+      "copyToTargets": 32,
+      "filename": "GMAirPlay.js",
+      "final": "",
+      "functions": [
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_get_platform",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {String}",
+          "externalName": "__EXT_NATIVE____airplay_get_platform",
+          "help": "",
+          "hidden": false,
+          "kind": 5,
+          "name": "__airplay_get_platform",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 1
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_is_supported",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_is_supported",
+          "help": "",
+          "hidden": false,
+          "kind": 5,
+          "name": "__airplay_is_supported",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "____airplay_start",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_start",
+          "help": "",
+          "hidden": true,
+          "kind": 5,
+          "name": "____airplay_start",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_command",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            1
+          ],
+          "documentation": "@param {Real} request\n@param {String} name\n@param {String} data\n@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_command",
+          "help": "",
+          "hidden": false,
+          "kind": 5,
+          "name": "__airplay_command",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_stop",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_stop",
+          "help": "",
+          "hidden": false,
+          "kind": 5,
+          "name": "__airplay_stop",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__airplay_submit",
+          "argCount": 3,
+          "args": [
+            2,
+            2,
+            2
+          ],
+          "documentation": "@param {Real} width\n@param {Real} height\n@param {Real} fit\n@returns {Real}",
+          "externalName": "__EXT_NATIVE____airplay_submit",
+          "help": "",
+          "hidden": false,
+          "kind": 5,
+          "name": "__airplay_submit",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__GMAirPlay_invocation_handler",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _buffer_ptr\n@param {Real} _buffer_size",
+          "externalName": "__EXT_NATIVE__GMAirPlay_invocation_handler",
+          "help": "",
+          "hidden": true,
+          "kind": 5,
+          "name": "__GMAirPlay_invocation_handler",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        }
+      ],
+      "init": "",
+      "kind": 5,
+      "name": "",
+      "origname": "",
+      "ProxyFiles": [],
+      "resourceType": "GMExtensionFile",
+      "resourceVersion": "2.0",
+      "uncompress": false,
+      "usesRunnerInterface": false
+    }
+  ],
+  "gradleinject": null,
+  "hasConvertedCodeInjection": true,
+  "helpfile": "",
+  "HTML5CodeInjection": "",
+  "html5Props": true,
+  "IncludedResources": [],
+  "installdir": "",
+  "iosCocoaPodDependencies": "",
+  "iosCocoaPods": "",
+  "ioscodeinjection": "\r\n<YYIosPlist>\r\n<toExpand condition='${YYEXTOPT_GMAirPlay_ios_background_audio}'>\r\n<key>UIBackgroundModes</key>\r\n<array>\r\n<string>audio</string>\r\n</array>\r\n</toExpand>\r\n</YYIosPlist>\r\n",
+  "iosdelegatename": "",
+  "iosplistinject": "",
+  "iosProps": true,
+  "iosSystemFrameworkEntries": [
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "Foundation.framework",
+      "embed": 0,
+      "name": "Foundation.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    },
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "UIKit.framework",
+      "embed": 0,
+      "name": "UIKit.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    },
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "AVKit.framework",
+      "embed": 0,
+      "name": "AVKit.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    },
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "AVFoundation.framework",
+      "embed": 0,
+      "name": "AVFoundation.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    },
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "CoreMedia.framework",
+      "embed": 0,
+      "name": "CoreMedia.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    },
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "CoreVideo.framework",
+      "embed": 0,
+      "name": "CoreVideo.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    },
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "QuartzCore.framework",
+      "embed": 0,
+      "name": "QuartzCore.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    },
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "OpenGLES.framework",
+      "embed": 0,
+      "name": "OpenGLES.framework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    }
+  ],
+  "iosThirdPartyFrameworkEntries": [
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "GMAirPlay.xcframework",
+      "embed": 0,
+      "name": "GMAirPlay.xcframework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    }
+  ],
+  "license": "MIT",
+  "maccompilerflags": "",
+  "maclinkerflags": "-ObjC",
+  "macsourcedir": "",
+  "name": "GMAirPlay",
+  "options": [
+    {
+      "$GMExtensionOption": "",
+      "%Name": "__label_ios",
+      "defaultValue": "iOS:",
+      "description": "",
+      "displayName": "",
+      "exportToINI": false,
+      "extensionId": null,
+      "guid": "dff7fe38-1fc8-5d15-a9c3-666b74516680",
+      "hidden": false,
+      "listItems": [],
+      "name": "__label_ios",
+      "optType": 5,
+      "resourceType": "GMExtensionOption",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMExtensionOption": "",
+      "%Name": "ios_background_audio",
+      "defaultValue": "False",
+      "description": "Adds the background mode 'audio' to Info.plist, so that music and video on the TV go on when the player leaves the game or locks the phone. Apple wants a reason for it in the review: only for games that really play media.",
+      "displayName": "Play on in the background",
+      "exportToINI": false,
+      "extensionId": null,
+      "guid": "4780151c-f00b-51a7-93a0-0766a7301252",
+      "hidden": false,
+      "listItems": [],
+      "name": "ios_background_audio",
+      "optType": 0,
+      "resourceType": "GMExtensionOption",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "optionsFile": "options.json",
+  "packageId": "",
+  "parent": {
+    "name": "GMAirPlay",
+    "path": "folders/GMAirPlay.yy"
+  },
+  "productId": "",
+  "resourceType": "GMExtension",
+  "resourceVersion": "2.0",
+  "sourcedir": "",
+  "supportedTargets": -1,
+  "tvosclassname": null,
+  "tvosCocoaPodDependencies": "",
+  "tvosCocoaPods": "",
+  "tvoscodeinjection": "",
+  "tvosdelegatename": null,
+  "tvosmaccompilerflags": "",
+  "tvosmaclinkerflags": "",
+  "tvosplistinject": null,
+  "tvosProps": false,
+  "tvosSystemFrameworkEntries": [],
+  "tvosThirdPartyFrameworkEntries": []
+}
