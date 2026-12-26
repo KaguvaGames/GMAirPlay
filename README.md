@@ -17,6 +17,19 @@ Its sister [GMChromecast](../GMChromecast) has the same functions, events and va
 | Android | simulated TV only | demo APK | 113 passed, 0 failed in an Android 15 emulator |
 | Linux | simulated TV only | no native code | 113 passed, 0 failed |
 
+## When to use it
+
+**A good choice for:**
+
+- iPhone, iPad and Mac games that draw one picture for the TV and a private one for the player.
+- Second screens drawn with normal GameMaker code, with no web page to write and no developer registration.
+
+**Better with something else:**
+
+- Showing the same picture on the TV: the player can mirror the device without any extension.
+- Android players: use GMChromecast. This one has only a pretend TV there.
+- A TV that the game connects by itself: Apple doesn't allow it, so the player must start mirroring. No real TV was tested.
+
 ## What Apple allows
 
 - **Yes:** a picture of the game's own on the TV while the phone is mirrored, and video or music on a TV the player picks.
