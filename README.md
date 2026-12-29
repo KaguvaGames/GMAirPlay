@@ -94,9 +94,9 @@ airplay_button_show(display_get_gui_width() - 80, 16, 64, 64);     // Apple's bu
 `source/GMAirPlay_gml`. **Party map:** two to four players pass one phone. Each sees only their own cards; the TV shows the map and the scores.
 **Remote control:** a film and its volume. **Tests:** the autotest.
 
-GMAirPlay: free to use, also in games you sell. Your game's credits must say "Uses GMAirPlay by Kaguva Games". See [LICENSE](LICENSE). Only Apple's system frameworks are used.
+GMAirPlay: free to use, also in games you sell. Your game's credits must say "Uses GMAirPlay by Kaguva". See [LICENSE](LICENSE). Only Apple's system frameworks are used.
 
 ## Support
 
-GMAirPlay is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMAirPlay is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
