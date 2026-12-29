@@ -4,7 +4,7 @@ A TV with AirPlay as a GameMaker game's second screen. When the player mirrors a
 different from the one on the phone. Video and music can play on the TV too, through Apple's own list. One GML API (`airplay_*`) on iOS, macOS
 and Safari, and a **simulated TV** on every platform.
 
-Its sister [GMChromecast](../GMChromecast) has the same functions, events and values (`chromecast_*`). How to support both: [docs/BOTH.md](docs/BOTH.md).
+Its sister [GMChromecast](https://github.com/KaguvaGames/GMChromecast) has the same functions, events and values (`chromecast_*`). How to support both: [docs/BOTH.md](docs/BOTH.md).
 
 **It has never run with a real TV.** What was checked, and what you need to check: [TESTING.md](TESTING.md).
 
